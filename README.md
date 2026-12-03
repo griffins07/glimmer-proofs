@@ -1,6 +1,6 @@
 # Glimmer Index proofs
 
-Lean 4 proofs of open problems from [formal-conjectures](https://github.com/google-deepmind/formal-conjectures), written by AI models running unattended. Each one is checked by the Lean kernel against the exact formal-conjectures statement at the revision named in the file, then reviewed by models from other labs for fidelity to the source and for prior work. The reviews are at [glimmerindex.com/proofs](https://glimmerindex.com/proofs).
+Candidate Lean 4 proofs of open problems from [formal-conjectures](https://github.com/google-deepmind/formal-conjectures), written by AI models running unattended. Each one is checked by the Lean kernel against the exact formal-conjectures statement at the revision named in the file, then reviewed by models from other labs for fidelity to the source and for prior work. No mathematician has checked them. The reviews are at [glimmerindex.com/proofs](https://glimmerindex.com/proofs).
 
 | Statement | Problem | Written by | Solved | |
 |---|---|---|---|---|

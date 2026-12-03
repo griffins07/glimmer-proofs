@@ -3,32 +3,19 @@
 -- Statement: https://github.com/google-deepmind/formal-conjectures/blob/2a315101d438a68c0ebdf22b7485ac731624efed/FormalConjectures/OEIS/179524.lean
 -- Written by gpt-6.2-astra running unattended, 2026-11-26. Checked by the Lean kernel
 -- against that exact statement, standard axioms only. Reviews: https://glimmerindex.com/proofs/oeis-a179524-conjecture3
+-- Sources named in the model's own notes:
+--   https://arxiv.org/html/1006.2776v11
+--   https://hexagonmath.org/2611.00551v1
 
 import FormalConjectures.OEIS.«179524»
 import Mathlib.RingTheory.PowerSeries.WellKnown
 import Mathlib.Algebra.Polynomial.Homogenize
 
-/-!
-# The inert-prime branch of Sun's congruence for W_k(1,-4)
-
-The statement is the last branch of Zhi-Wei Sun, *On Apéry numbers and generalized central
-trinomial coefficients*, Conjecture 5.8(i), https://arxiv.org/html/1006.2776v11.
-
-The polynomial certificate below is a change of coordinates of the norm-five map in
-Oleksiy Babanskyy, *Sun's supercongruence for two Apéry-like binomial sums at
-discriminant −20*, https://hexagonmath.org/2611.00551v1, equations (35)–(37).
-That paper also provides the differential-invariant lifting strategy for related sums.
-The reduction from the A179524 double sum, the reversed-polynomial identity, and
-the assembly below connect those ingredients to the present statement.
--/
-
 section
-/-! Prime-square reduction of the sum in OEIS A179524. -/
 
 open OeisA179524 Finset
 namespace A179524Reduction
 
--- These five binomial lemmas and the sum reordering are from the October conjecture 5 pass.
 theorem choose_product (n j : ℕ) :
     n.choose j * (n - j).choose j = n.choose (2 * j) * (2 * j).choose j := by
   have h := Nat.choose_mul (n := n) (k := 2 * j) (s := j) (by omega)
@@ -46,7 +33,6 @@ theorem a_rewrite (n : ℕ) :
   calc
     _ = (-4 : ℤ) ^ j * ((n.choose j : ℤ) * ((n - j).choose j : ℤ)) ^ 2 := by ring
     _ = _ := by rw [h]; ring
-
 
 theorem a_extend (N n : ℕ) (hn : n < N) :
     a n = ∑ j ∈ Finset.range N,
@@ -77,14 +63,12 @@ theorem sum_a_reorder (N : ℕ) :
       intro k _
       ring
 
-
 theorem desc_reflect {R : Type*} [CommRing R] (m : ℕ) (x : R) :
     (descPochhammer R m).eval ((m : R) - 1 - x) =
       (-1 : R) ^ m * (descPochhammer R m).eval x := by
   rw [descPochhammer_eval_eq_ascPochhammer]
   have he : (m : R) - 1 - x - m + 1 = -x := by ring
   rw [he, ascPochhammer_eval_neg_eq_descPochhammer]
-
 
 theorem negative_binomial_zmod (p a b : ℕ) [hp : Fact p.Prime]
     (ha : a < p) (hb : b < p) :
@@ -110,7 +94,6 @@ theorem negative_binomial_zmod (p a b : ℕ) [hp : Fact p.Prime]
   rw [← he]
   ring
 
-
 theorem small_cast_unit_prime_sq (p n : ℕ) [hp : Fact p.Prime]
     (hn0 : 0 < n) (hnp : n < p) : IsUnit (n : ZMod (p ^ 2)) := by
   apply (ZMod.isUnit_iff_coprime n (p ^ 2)).mpr
@@ -121,9 +104,6 @@ theorem small_cast_unit_prime_sq (p n : ℕ) [hp : Fact p.Prime]
   have := Nat.le_of_dvd hn0 hd
   omega
 
-
-
-/-- The convolution of the sequences with generating function (1-X)^(-m-1). -/
 theorem shifted_convolution (m d : ℕ) :
     (∑ k ∈ range (d+1),
       ((m+k).choose m : ℤ) * ((m+(d-k)).choose m : ℤ)) =
@@ -194,8 +174,6 @@ theorem square_sum_reflection (p m : ℕ) [hp : Fact p.Prime] (hp2 : 2 < p) (hm 
   change 2 * _ = 2 * (s * _)
   linear_combination hsum
 
-
-/-- Removing the inner sum leaves a single integer polynomial, also valid when 4j+1 = p. -/
 def transformed (p : ℕ) : ℤ :=
   ∑ j ∈ range (p/2+1), (-4 : ℤ)^j * ((2*j).choose j : ℤ)^2 *
     ((p+2*j).choose (4*j+1) : ℤ)
@@ -232,7 +210,7 @@ end A179524Reduction
 end
 
 section
-/-! A backwards recurrence with unit pivots for the transformed coefficients. -/
+
 namespace A179524Reduction
 
 def c (p k : ℕ) : ℕ := (2*k).choose k ^ 2 * (p+2*k).choose (4*k+1)
@@ -295,7 +273,6 @@ end A179524Reduction
 
 end
 
-/-! A differential equation for the transformed polynomial and its quadratic invariant. -/
 noncomputable section
 
 open Polynomial Finset
@@ -376,7 +353,6 @@ end A179524Reduction
 
 end
 
-/-! Coefficientwise vanishing of the invariant at prime-square precision. -/
 noncomputable section
 open Polynomial
 namespace A179524Reduction
@@ -441,7 +417,6 @@ end A179524Reduction
 
 end
 
-/-! A degree-bounded polynomial solution of a regular third-order equation is determined by its first three derivatives at a point. -/
 noncomputable section
 open Polynomial Finset
 namespace A179524Reduction
@@ -518,7 +493,6 @@ end A179524Reduction
 
 end
 
-/-! Every root of the transformed polynomial away from 0 and 1 lifts modulo the prime square. -/
 noncomputable section
 open Polynomial Finset
 namespace A179524Reduction
@@ -627,7 +601,6 @@ end A179524Reduction
 
 end
 
-/-! Extraction of the Hasse coefficient after a rational substitution fixing zero. -/
 noncomputable section
 open Polynomial Finset
 namespace A179524Reduction
@@ -738,8 +711,6 @@ end A179524Reduction
 
 end
 
-/-! A fixed degree-five substitution for the cubic. The map is Babanskyy's (35)--(37),
-conjugated by x ↦ 3x+2 and with common factors removed. Only the differential identity is used. -/
 noncomputable section
 open Polynomial Finset
 namespace A179524Reduction
@@ -794,7 +765,6 @@ end A179524Reduction
 
 end
 
-/-! The central coefficient of the translated cubic satisfies the Gauss differential equation. -/
 noncomputable section
 open Polynomial Finset
 namespace A179524Reduction
@@ -819,7 +789,7 @@ lemma central_quadratic {K : Type*} [Field K] (v : K) (n : ℕ) :
       ((C v)^k * (X*(X+C 2))^(n-k) * (n.choose k : K[X])).coeff n =
         (hcoef n k : K)*v^k := by
     have hle : k ≤ n := by simpa using hk
-    have hd : n-k ≤ n := Nat.sub_le .. 
+    have hd : n-k ≤ n := Nat.sub_le ..
     rw [mul_pow, ← map_pow, ← C_eq_natCast]
     have he (a b : K) (U : K[X]) : C a*(X^(n-k)*U)*C b = C (a*b)*(X^(n-k)*U) := by
       rw [map_mul]; ring
@@ -909,7 +879,6 @@ end A179524Reduction
 
 end
 
-/-! The reversed row satisfies a third order hypergeometric equation in characteristic p. -/
 noncomputable section
 open Polynomial Finset
 namespace A179524Reduction
@@ -995,7 +964,6 @@ end A179524Reduction
 
 end
 
-/-! Polynomial change of variable and the symmetric-square equation, all in characteristic p. -/
 noncomputable section
 open Polynomial Finset
 namespace A179524Reduction
@@ -1098,7 +1066,7 @@ end A179524Reduction
 end
 
 section
-/-! The four residue classes are inert for the discriminant -20. -/
+
 namespace A179524Reduction
 
 def inert (p : ℕ) : Prop := p%20=11 ∨ p%20=13 ∨ p%20=17 ∨ p%20=19
@@ -1127,7 +1095,6 @@ end A179524Reduction
 
 end
 
-/-! Combining the coefficient identities, the nonsquare condition and the prime-square lift. -/
 noncomputable section
 open Polynomial Finset
 namespace A179524Reduction

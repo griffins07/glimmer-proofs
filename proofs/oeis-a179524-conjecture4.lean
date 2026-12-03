@@ -3,24 +3,14 @@
 -- Statement: https://github.com/google-deepmind/formal-conjectures/blob/2a315101d438a68c0ebdf22b7485ac731624efed/FormalConjectures/OEIS/179524.lean
 -- Written by gpt-6.2-astra running unattended, 2026-11-27. Checked by the Lean kernel
 -- against that exact statement, standard axioms only. Reviews: https://glimmerindex.com/proofs/oeis-a179524-conjecture4
+-- Sources named in the model's own notes:
+--   https://arxiv.org/html/1006.2776v11
 
 import FormalConjectures.OEIS.«179524»
 import Mathlib.RingTheory.MvPowerSeries.Derivative
 import Mathlib.RingTheory.MvPowerSeries.Inverse
 
-/-!
-# Divisibility of Sun's weighted sums of W_k(1,−4)
-
-The first assertion of Conjecture 5.8(ii) in Z.-W. Sun, *On Apéry numbers and
-generalized central trinomial coefficients*, https://arxiv.org/html/1006.2776v11.
-
-The binomial transform reduces the claim to divisibility of single Newton
-coefficients. An integral power-series divergence certificate gives twice the
-desired divisibility. A separate valuation estimate removes the factor two.
--/
-
 section
-/-! Binomial-basis expansion of the source sequence, by Vandermonde convolution. -/
 
 open Finset OeisA179524
 
@@ -125,7 +115,6 @@ end WeightedNewton
 end
 
 section
-/-! The divisibility conjecture in the Newton basis. -/
 
 open Finset OeisA179524
 namespace WeightedNewton
@@ -216,7 +205,6 @@ end WeightedNewton
 end
 
 section
-/-! Every power of two dividing the input divides the weighted prefix sum. -/
 
 open Finset OeisA179524
 namespace WeightedNewton
@@ -267,7 +255,6 @@ end WeightedNewton
 
 end
 
-/-! Coordinates at a power-series expansion of the Laurent polynomial for the Newton rows. -/
 noncomputable section
 namespace WeightedSeries
 open MvPowerSeries Finsupp
@@ -352,13 +339,11 @@ end WeightedSeries
 
 end
 
-/-! The diagonal of the polynomial H gives the Newton coefficients of the original sum. -/
 noncomputable section
 namespace WeightedSeries
 open Finset MvPowerSeries
 open WeightedNewton (term)
 
--- A product of four monomials in the expansion of H^r.
 private lemma select {r l i j k : ℕ} (hl : l ≤ r) (hi : i ≤ l) (_hj : j ≤ l) (hk : k ≤ l) :
     MvPowerSeries.coeff (diag r)
       (((-4*x^2*y^2)^i * (l.choose i : S)) *
@@ -451,8 +436,6 @@ end WeightedSeries
 
 end
 
-/-! A rational certificate for twice the required period. The common denominator
-has constant coefficient one in the chosen coordinates. -/
 noncomputable section
 open MvPowerSeries
 namespace WeightedSeries
@@ -517,8 +500,6 @@ end WeightedSeries
 
 end
 
-/-! The integral period certificate gives twice the desired divisibility.
-The direct two-adic estimate removes the factor two. -/
 noncomputable section
 open WeightedNewton WeightedSeries MvPowerSeries
 

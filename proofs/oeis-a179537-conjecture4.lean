@@ -3,20 +3,11 @@
 -- Statement: https://github.com/google-deepmind/formal-conjectures/blob/2a315101d438a68c0ebdf22b7485ac731624efed/FormalConjectures/OEIS/179537.lean
 -- Written by gpt-6.2-astra running unattended, 2026-11-26. Checked by the Lean kernel
 -- against that exact statement, standard axioms only. Reviews: https://glimmerindex.com/proofs/oeis-a179537-conjecture4
+-- Sources named in the model's own notes:
+--   https://arxiv.org/abs/1001.4453
 
 import FormalConjectures.OEIS.«179537»
 import Mathlib
-
-/-!
-# The weighted congruence for OEIS A179537
-
-The alternating sums of binomial squares at even and odd indices give a
-central-binomial cube sum and a quadratic-character sum. The common even-index
-recurrence and the reciprocity calculation are taken from the lane's checked
-proof of OeisA179537.conjecture2. The cube evaluation uses Kasper Andersen's
-finite identity, Lemma 4.1 of Z.-W. Sun, *Super congruences and Euler numbers*
-(https://arxiv.org/abs/1001.4453). All the identities used are proved below.
--/
 
 open Finset
 open OeisA179537
@@ -138,8 +129,6 @@ lemma inner_sum {p : ℕ} (hp : p.Prime) (hodd : Odd p) (k : ℕ) (hk : 2*k < p)
 
 end BinomialSquares
 
-
-
 open Finset
 namespace Weighted179537
 
@@ -172,7 +161,6 @@ lemma row_down {n : ℕ} (hn : 0 < n) (k : ℕ) :
   exact_mod_cast (by simpa [Nat.mul_comm] using hh.symm :
     n * (n+k).choose k = (n+k)*(n+k-1).choose k)
 
-/-- Integer certificate for the difference of consecutive rows in Andersen’s sum. -/
 def cert (n k : ℕ) : ℤ := (2*(k:ℤ)+3*n)*((k:ℤ)*row n k)^2
 
 lemma cert_diff {n : ℕ} (hn : 0 < n) (k : ℕ) :
@@ -263,7 +251,6 @@ lemma weight_cubes (p : ℕ) [Fact p.Prime] :
 
 end Weighted179537
 
-/-! The finite binomial expansion and its quadratic character. -/
 open Finset
 namespace Weighted179537
 
@@ -279,7 +266,6 @@ lemma inert_character {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2) :
     exact (legendreSym.quadratic_reciprocity_one_mod_four hm (by decide)).symm
   · rw [ZMod.neg_one_pow_div_two_of_three_mod_four hm, neg_one_mul]
     exact (legendreSym.quadratic_reciprocity_three_mod_four hm (by decide)).symm
-
 
 lemma small_nonzero {a p : ℕ} (h : 0<a) (hlt : a<p) : (a:ZMod p) ≠ 0 :=
   (ZMod.natCast_eq_zero_iff _ _).not.mpr (Nat.not_dvd_of_pos_of_lt h hlt)
@@ -343,7 +329,6 @@ lemma character_sum {p d : ℕ} [Fact p.Prime] (hd : p=2*d+1) (hp2 : p≠2) (hp3
 
 end Weighted179537
 
-/-! Alternating moments of squared binomial coefficients. -/
 open Finset BinomialSquares
 namespace Weighted179537
 
@@ -423,7 +408,6 @@ lemma odd_moment {p d : ℕ} (hp : p.Prime) (hd : p=2*d+1)
 
 end Weighted179537
 
-/-! Reassemble the two binomial moments and handle the two small primes. -/
 open Finset OeisA179537 BinomialSquares
 namespace Weighted179537
 
@@ -551,7 +535,6 @@ theorem Weighted179537.all_primes (p : ℕ) [Fact p.Prime] :
   obtain ⟨d,hd⟩ := (Fact.out : p.Prime).odd_of_ne_two h2
   exact Weighted179537.main_result hd h2 h3
 
--- Use the original primality certificate in the elaborated statement.
 theorem soak_solution (p : ℕ) [Fact p.Prime] (_hp7 : p ≠ 7) :
     letI : Fact (Nat.Prime 7) := ⟨OeisA179537.conjecture1._proof_1⟩
     (∑ k ∈ Finset.range p, ((42 * (k : ℤ) + 37) * (-1 : ℤ) ^ k * a k)) ≡
